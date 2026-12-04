@@ -1,75 +1,69 @@
+import logging
 import os
-import smtplib
-from email.message import EmailMessage
-from flask import Flask, request, jsonify, send_from_directory
+from datetime import datetime
+from flask import Flask, flash, redirect, render_template, request, url_for
 
-app = Flask(__name__, static_folder='.')
+app = Flask(__name__)
 
-# ==========================================
-# EMAIL SENDER & RECEIVER CONFIGURATION
-# ==========================================
-EMAIL_KAMU = os.environ.get("EMAIL_KAMU", "fhoeullu@gmail.com")
-APP_PASSWORD = os.environ.get("APP_PASSWORD", "")
+# Secret key sebaiknya diambil dari Environment Variable di Render
+app.secret_key = os.environ.get("SECRET_KEY", "ganti-dengan-secret-key-lokal-anda")
+
+# Konfigurasi logging agar mudah dipantau di log Render
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 
-@app.route('/')
+@app.route("/")
 def index():
-    return send_from_directory('.', 'index.html')
+    """Halaman utama web pribadi."""
+    return render_template("index.html")
 
 
-@app.route('/<path:path>')
-def static_files(path):
-    return send_from_directory('.', path)
+@app.route("/kontak", methods=["GET", "POST"])
+def kontak():
+    """Contoh route form kontak/pesan."""
+    if request.method == "POST":
+        nama = request.form.get("nama", "").strip()
+        email = request.form.get("email", "").strip()
+        pesan = request.form.get("pesan", "").strip()
 
+        if not nama or not email or not pesan:
+            flash("Semua kolom wajib diisi.", "error")
+            return redirect(url_for("kontak"))
 
-@app.route('/send-email', methods=['POST'])
-def send_email():
-    data = request.get_json() or {}
-    nama = data.get('name', '').strip()
-    email_pengunjung = data.get('email', '').strip()
-    pesan = data.get('message', '').strip()
+        waktu = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
 
-    if not nama or not email_pengunjung or not pesan:
-        return jsonify({'status': 'error', 'message': 'All fields are required.'}), 400
+        # Catat ke log server (tampil di Logs Render)
+        logger.info("Pesan baru | %s | Nama: %s | Email: %s | Pesan: %s", waktu, nama, email, pesan)
 
-    isi_email = (
-        f"You received a new message from your personal website:\n\n"
-        f"Name    : {nama}\n"
-        f"Email   : {email_pengunjung}\n"
-        f"----------------------------------------\n"
-        f"Message:\n{pesan}\n"
-    )
-
-    if EMAIL_KAMU and APP_PASSWORD:
+        # Catatan: di Render, penulisan file lokal (seperti pesan_masuk.txt) bersifat sementara
+        # dan bisa hilang saat instance restart atau di-deploy ulang.
         try:
-            msg = EmailMessage()
-            msg['Subject'] = f"New Personal Web Message from {nama}"
-            msg['From'] = EMAIL_KAMU
-            msg['To'] = EMAIL_KAMU
-            msg['Reply-To'] = email_pengunjung
-            msg.set_content(isi_email)
+            with open("pesan_masuk.txt", "a", encoding="utf-8") as f:
+                f.write(f"[{waktu}] {nama} <{email}>: {pesan}\n")
+        except OSError as exc:
+            logger.warning("Gagal menulis ke pesan_masuk.txt: %s", exc)
 
-            with smtplib.SMTP('smtp.gmail.com', 587, timeout=15) as smtp:
-                smtp.ehlo()
-                smtp.starttls()
-                smtp.ehlo()
-                smtp.login(EMAIL_KAMU, APP_PASSWORD)
-                smtp.send_message(msg)
+        flash("Pesan berhasil dikirim. Terima kasih!", "success")
+        return redirect(url_for("kontak"))
 
-            return jsonify({'status': 'success', 'message': 'Email sent successfully.'}), 200
-        except Exception as e:
-            print("Error sending email:", e)
-
-    try:
-        with open('pesan_masuk.txt', 'a', encoding='utf-8') as f:
-            f.write("=== PESAN BARU ===\n" + isi_email + "\n")
-        return jsonify({'status': 'success', 'message': 'Message saved to backup log.'}), 200
-    except Exception as e:
-        print("Error saving fallback message:", e)
-        return jsonify({'status': 'error', 'message': 'Failed to process message.'}), 500
+    return render_template("index.html")
 
 
-if __name__ == '__main__':
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template("index.html"), 404
+
+
+@app.errorhandler(500)
+def internal_server_error(error):
+    logger.error("Terjadi kesalahan server: %s", error)
+    return "Terjadi kesalahan pada server.", 500
+
+
+if __name__ == "__main__":
+    # Dipakai saat menjalankan langsung dengan `python app.py`
+    # Di Render, Gunicorn akan menjalankan `gunicorn app:app` secara langsung
+    debug_mode = os.environ.get("FLASK_DEBUG", "False").lower() == "true"
     port = int(os.environ.get("PORT", 5000))
-    debug_mode = os.environ.get("FLASK_DEBUG", "1") == "1"
-    app.run(host='0.0.0.0', port=port, debug=debug_mode)
+    app.run(host="0.0.0.0", port=port, debug=debug_mode)
