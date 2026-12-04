@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joel Mouzinho — Personal Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating Navigation -->
+    <header class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="#home" class="brand">NAZAJAGO<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-item active">Home</a></li>
+                <li><a href="#about" class="nav-item">About</a></li>
+                <li><a href="#menu" class="nav-item">Menu</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme" title="Toggle Light/Dark Mode">🌙</button>
+        </nav>
+    </header>
+
+    <!-- Welcome Banner When NAZAJAGO Logo Is Clicked -->
+    <div id="welcome-banner" class="welcome-banner hidden" role="status" aria-live="polite">
+        <div class="welcome-box">
+            <span>✦ Welcome to my profile</span>
+            <button id="close-welcome" class="welcome-close" aria-label="Close welcome message">✕</button>
+        </div>
+    </div>
+
+    <main class="snap-container">
+        <!-- 1. HOME SECTION (100vh) -->
+        <section id="home" class="snap-section hero">
+            <div class="container hero-grid">
+                <div class="hero-text reveal">
+                    <span class="pill">✦ Portfolio & Digital Notes</span>
+                    <h1>Crafting web experiences that are <em>honest</em> & distinctive.</h1>
+                    <p>Hello, I am Joel Mouzinho dos Santos. An interface designer and front-end developer who turns complex ideas into simple displays.</p>
+                    <div class="hero-actions">
+                        <a href="#menu" class="btn-solid">View Work Menu</a>
+                        <a href="#contact" class="btn-outline">Contact Me</a>
+                    </div>
+                </div>
+                <div class="hero-visual reveal">
+                    <div class="photo-frame">
+                        <img src="foto/Gemini_Generated_Image_xscp5oxscp5oxscp.jpeg" alt="Profile Photo">
+                        <div class="photo-caption">NAZAJAGO@33</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT SECTION (100vh) -->
+        <section id="about" class="snap-section section border-top">
+            <div class="container split-layout">
+                <div class="section-label reveal">
+                    <h2>About Me</h2>
+                </div>
+                <div class="section-content reveal">
+                    <p class="lead">Hello, I am <strong>Joel Mouzinho dos Santos</strong>. I started diving into informatics in 2025 up until now—a learning journey that has gradually opened a new perspective on how technology works behind the scenes.</p>
+                    <p>To me, informatics is not just about writing lines of code or memorizing commands, but about training logic, attention to detail, and the courage to solve problems step by step. From understanding basic data structures, databases, and networking to building simple web projects, every <em>error</em> and <em>bug</em> becomes a small note that makes the learning process feel real.</p>
+                    <p>Moving forward, I want to keep combining my interest in web development, cybersecurity, and information systems to create practical, clean, and useful digital solutions for everyday needs.</p>
+                    
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <strong>2+ Years</strong>
+                        </div>
+                        <div class="stat-item">
+                            <strong>24+</strong>
+                            <span>Completed Projects</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>∞</strong>
+                            <span>Cups of Coffee</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MENU SECTION (100vh) -->
+        <section id="menu" class="snap-section section border-top">
+            <div class="container split-layout">
+                <div class="section-label reveal">
+                    <h2>List of Works & Services</h2>
+                </div>
+                <div class="section-content reveal">
+                    <p class="menu-intro">Choose a category below to filter my services and works:</p>
+                    
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="proyek">Web Projects</button>
+                        <button class="filter-btn" data-filter="layanan">Services</button>
+                        <button class="filter-btn" data-filter="konsultasi">Consulting</button>
+                    </div>
+
+                    <div class="menu-list">
+                        <article class="menu-item" data-category="layanan">
+                            <div class="menu-header">
+                                <h3>01. Personal Web Design & Development</h3>
+                                <span class="menu-tag">Services</span>
+                            </div>
+                            <p>Building portfolio websites, minimalist blogs, or fast landing pages with HTML, CSS & JS.</p>
+                        </article>
+
+                        <article class="menu-item" data-category="proyek">
+                            <div class="menu-header">
+                                <h3>02. Coffee Brewing Log</h3>
+                                <span class="menu-tag">Web Projects</span>
+                            </div>
+                            <p>A simple web app to record daily water ratios, temperatures, and coffee beans.</p>
+                        </article>
+
+                        <article class="menu-item" data-category="konsultasi">
+                            <div class="menu-header">
+                                <h3>03. UI/UX Layout Audit</h3>
+                                <span class="menu-tag">Consulting</span>
+                            </div>
+                            <p>Evaluating layout structure and readability so websites are friendlier for visitors on mobile and desktop screens.</p>
+                        </article>
+
+                        <article class="menu-item" data-category="proyek">
+                            <div class="menu-header">
+                                <h3>04. Nusantara Reading Archive</h3>
+                                <span class="menu-tag">Web Projects</span>
+                            </div>
+                            <p>An interactive digital catalog containing classic Indonesian literary book recommendations.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CONTACT SECTION (100vh + Footer) -->
+        <section id="contact" class="snap-section section border-top contact-section">
+            <div class="container split-layout">
+                <div class="section-label reveal">
+                    <h2>Let's Connect</h2>
+                </div>
+                <div class="section-content reveal">
+                    <p class="lead">Have an interesting idea, a project offer, or just want to say hello? Send a message directly to my email.</p>
+                    
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="name@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell me about your needs or your message..." required></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn-solid">Send to Email →</button>
+                        <div id="form-feedback" class="form-feedback hidden"></div>
+                    </form>
+
+                   <div class="direct-links">
+                      <span>Or find me on:</span>
+                      <a href="mailto:fhoeullu@mail.com">Email</a> •
+                       <a href="https://github.com/fhoeullu-creator" target="_blank" rel="noopener noreferrer">GitHub</a> •
+                      <a href="https://instagram.com/Cgi_fhoeullu" target="_blank" rel="noopener noreferrer">Instagram</a> •
+                       <a href="https://www.linkedin.com/in/joel-mouzinho-dos-santos" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <div class="container footer-inner">
+                    <p>© 2026 Joel Mouzinho.</p>
+                    <a href="#home">Back to top ↑</a>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
