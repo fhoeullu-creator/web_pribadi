@@ -1,3 +1,27 @@
+import os
+import smtplib
+from email.message import EmailMessage
+from flask import Flask, request, jsonify, send_from_directory
+
+app = Flask(__name__, static_folder='.')
+
+# ==========================================
+# EMAIL SENDER & RECEIVER CONFIGURATION
+# ==========================================
+EMAIL_KAMU = os.environ.get("EMAIL_KAMU", "fhoeullu@gmail.com")
+APP_PASSWORD = os.environ.get("APP_PASSWORD", "")
+
+
+@app.route('/')
+def index():
+    return send_from_directory('.', 'index.html')
+
+
+@app.route('/<path:path>')
+def static_files(path):
+    return send_from_directory('.', path)
+
+
 @app.route('/send-email', methods=['POST'])
 def send_email():
     data = request.get_json() or {}
@@ -36,7 +60,6 @@ def send_email():
         except Exception as e:
             print("Error sending email:", e)
 
-    # Fallback: simpan ke file lokal jika SMTP gagal atau belum dikonfigurasi
     try:
         with open('pesan_masuk.txt', 'a', encoding='utf-8') as f:
             f.write("=== PESAN BARU ===\n" + isi_email + "\n")
@@ -44,3 +67,9 @@ def send_email():
     except Exception as e:
         print("Error saving fallback message:", e)
         return jsonify({'status': 'error', 'message': 'Failed to process message.'}), 500
+
+
+if __name__ == '__main__':
+    port = int(os.environ.get("PORT", 5000))
+    debug_mode = os.environ.get("FLASK_DEBUG", "1") == "1"
+    app.run(host='0.0.0.0', port=port, debug=debug_mode)
